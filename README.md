@@ -38,7 +38,7 @@ Push to `main` and enable GitHub Pages:
 3. Branch: `main`, folder: `/ (root)`
 4. Save
 
-The site is published at `https://<username>.github.io/weather/`.
+The site is published at `https://<username>.github.io/oops-weather/`.
 
 ## Structure
 
