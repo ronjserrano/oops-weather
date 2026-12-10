@@ -1,0 +1,21 @@
+<section class="search-card" aria-label="Search for a city">
+  <form class="search-form" id="search-form" role="search">
+    <div class="field">
+      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+        <circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="2"></circle>
+        <line x1="16" y1="16" x2="21" y2="21" stroke="currentColor" stroke-width="2" stroke-linecap="round"></line>
+      </svg>
+      <label class="visually-hidden" for="city">City</label>
+      <input id="city" name="city" type="search" placeholder="Search a city…" autocomplete="off" spellcheck="false">
+    </div>
+    <button class="btn btn--primary" type="submit">Search</button>
+    <button class="btn btn--ghost" id="locate" type="button">
+      <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true">
+        <path d="M12 21s7-6.1 7-11a7 7 0 1 0-14 0c0 4.9 7 11 7 11Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"></path>
+        <circle cx="12" cy="10" r="2.6" fill="none" stroke="currentColor" stroke-width="2"></circle>
+      </svg>
+      Use my location
+    </button>
+  </form>
+  <p class="search-hint" id="hint" aria-live="polite">Try “Quezon City”, “Tokyo”, or “London”.</p>
+</section>

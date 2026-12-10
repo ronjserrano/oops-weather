@@ -1,0 +1,187 @@
+.map-panel {
+  height: clamp(500px, calc(100vh - 116px), 900px);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--card-border);
+  background: var(--card);
+  box-shadow: var(--card-shadow);
+  backdrop-filter: blur(18px) saturate(1.2);
+  -webkit-backdrop-filter: blur(18px) saturate(1.2);
+  transition: background 0.5s ease, border-color 0.5s ease, box-shadow 0.5s ease;
+}
+
+.map-head {
+  padding: 16px 18px 14px;
+  border-bottom: 1px solid var(--line);
+  background: var(--map-head);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.map-head__top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.map-head__text { min-width: 0; }
+
+.map-title {
+  margin: 0 0 3px;
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.map-place {
+  margin: 0;
+  font-size: 14.5px;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.map-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin: 10px 0 0;
+  font-size: 11.5px;
+  color: var(--muted);
+}
+
+#radar-meta {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.map-hint { white-space: nowrap; }
+
+#radar-toggle .icon-pause { display: none; }
+#radar-toggle.is-playing .icon-play { display: none; }
+#radar-toggle.is-playing .icon-pause { display: block; }
+
+.map-wrap {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+}
+
+.map {
+  position: absolute;
+  inset: 0;
+  background: var(--map-bg);
+}
+
+.map-fallback {
+  margin: 0;
+  padding: 28px;
+  text-align: center;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+/* ---------- Leaflet theme overrides ---------- */
+
+.leaflet-container {
+  font-family: var(--font);
+  background: var(--map-bg);
+}
+
+.leaflet-container .leaflet-bar {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 14px 30px -18px rgba(0, 0, 0, 0.55);
+}
+
+.leaflet-container .leaflet-bar a,
+.leaflet-container .leaflet-bar a:hover {
+  background: var(--card-strong);
+  color: var(--app-text);
+  border-bottom-color: var(--line);
+}
+
+.leaflet-container .leaflet-bar a:hover { background: var(--card); }
+
+.leaflet-container .leaflet-control-attribution {
+  background: var(--map-head);
+  color: var(--muted);
+  font-size: 10px;
+  line-height: 1.5;
+  padding: 2px 7px;
+  border-radius: 8px 0 0 0;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.leaflet-container .leaflet-control-attribution a { color: var(--accent); }
+
+.leaflet-container .leaflet-popup-content-wrapper,
+.leaflet-container .leaflet-popup-tip {
+  background: var(--card-strong);
+  color: var(--app-text);
+  box-shadow: var(--card-shadow);
+}
+
+.leaflet-container .leaflet-popup-content-wrapper {
+  border: 1px solid var(--card-border);
+  border-radius: var(--radius-md);
+}
+
+.leaflet-tooltip.map-tooltip {
+  padding: 5px 10px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--btn-bg);
+  color: var(--btn-text);
+  font-size: 12px;
+  font-weight: 600;
+  box-shadow: 0 10px 22px -12px rgba(0, 0, 0, 0.55);
+}
+
+.leaflet-tooltip-top.map-tooltip::before { border-top-color: var(--btn-bg); }
+
+/* ---------- Place marker ---------- */
+
+.map-pin-wrap { background: none; border: 0; }
+
+.map-pin {
+  position: relative;
+  display: block;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--accent);
+  border: 3px solid #ffffff;
+  box-shadow: 0 0 0 6px var(--marker-ring), 0 8px 18px -6px rgba(0, 0, 0, 0.5);
+  transition: background 0.5s ease;
+}
+
+[data-theme="night"] .map-pin { border-color: #0a1020; }
+
+.map-pin::after {
+  content: "";
+  position: absolute;
+  inset: -9px;
+  border-radius: 50%;
+  border: 2px solid var(--accent);
+  opacity: 0.5;
+  animation: pin-pulse 2.4s ease-out infinite;
+}
+
+@keyframes pin-pulse {
+  0% { transform: scale(0.55); opacity: 0.6; }
+  70%, 100% { transform: scale(1.5); opacity: 0; }
+}

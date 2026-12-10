@@ -1,0 +1,105 @@
+/* Sky art: blue daylight and a deep starfield, both pure CSS/SVG.
+   To use the original photos instead, swap the two .sky__layer
+   backgrounds for:
+     background: url("../assets/day-sky.jpg") center / cover no-repeat;
+     background: url("../assets/night-sky.jpg") center / cover no-repeat;
+*/
+.sky {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.sky__layer {
+  position: absolute;
+  inset: 0;
+  transition: opacity 0.9s ease;
+}
+
+.sky__layer--day {
+  background: linear-gradient(180deg, #3c97e2 0%, #7cc3f4 38%, #cdeaff 72%, #f0faff 100%);
+  opacity: 1;
+}
+
+[data-theme="night"] .sky__layer--day { opacity: 0; }
+
+.sky__layer--night {
+  background: linear-gradient(180deg, #010309 0%, #050a17 36%, #0a1126 68%, #04060f 100%);
+  opacity: 0;
+}
+
+[data-theme="night"] .sky__layer--night { opacity: 1; }
+
+.sun {
+  position: absolute;
+  top: -80px;
+  right: 8%;
+  width: 280px;
+  height: 280px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    #ffffff 0 13%,
+    #fff8cf 24%,
+    #ffd778 38%,
+    rgba(255, 206, 112, 0.34) 53%,
+    rgba(255, 206, 112, 0) 70%
+  );
+  filter: blur(2px);
+  box-shadow: 0 0 150px 70px rgba(255, 224, 160, 0.32);
+}
+
+.cloud {
+  position: absolute;
+  background: #ffffff;
+  border-radius: 50% 50% 46% 54% / 60% 58% 42% 40%;
+  filter: blur(22px);
+  opacity: 0.9;
+}
+
+.cloud::before,
+.cloud::after {
+  content: "";
+  position: absolute;
+  background: inherit;
+  border-radius: 50%;
+}
+
+.cloud--a { width: 320px; height: 92px; left: -70px; bottom: 15%; }
+.cloud--a::before { width: 158px; height: 158px; left: 42px; top: -84px; }
+.cloud--a::after { width: 116px; height: 116px; right: 48px; top: -52px; }
+
+.cloud--b {
+  width: 230px; height: 70px; right: -70px; top: 24%;
+  opacity: 0.6; filter: blur(28px);
+}
+.cloud--b::before { width: 112px; height: 112px; left: 32px; top: -62px; }
+.cloud--b::after { width: 82px; height: 82px; right: 36px; top: -36px; }
+
+.cloud--c {
+  width: 180px; height: 56px; left: 16%; top: 11%;
+  opacity: 0.45; filter: blur(30px);
+}
+.cloud--c::before { width: 92px; height: 92px; left: 26px; top: -46px; }
+
+.night-glow {
+  position: absolute;
+  left: 6%;
+  top: 16%;
+  width: 84%;
+  height: 48%;
+  border-radius: 50%;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(125, 150, 255, 0.18),
+    rgba(90, 112, 200, 0.07) 45%,
+    transparent 72%
+  );
+  filter: blur(34px);
+  transform: rotate(-16deg);
+}
+
+.stars { position: absolute; inset: 0; }
+.stars svg { display: block; width: 100%; height: 100%; }

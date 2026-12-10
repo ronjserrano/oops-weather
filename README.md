@@ -1,20 +1,33 @@
-# weather
+# Oops! Weather
 
-A simple, dependency-free weather forecast site with a day/night theme.
+A simple, fast weather forecast with a rain-radar map. No framework, no API key, no backend.
 
 - Search any city, or use your location
 - Current conditions, the next 12 hours, and the next 6 days
-- Light theme for daylight, dark theme for night — driven by the weather at the selected city, with a manual toggle
-- Remembers your last city, theme choice, and °C/°F preference in the browser
-- No framework, no build step, no API key
+- Split layout: weather on the left, a sticky map on the right
+- Animated **RainViewer** radar with play/pause (pause stops the loop and tile requests)
+- Click anywhere on the map to load that point's forecast
+- Automatic day/night theme: the whole page and the map tiles follow the selected city's daylight
+- Remembers your last city and °C/°F preference in the browser
+- Desktop-first for now: phones get a short "open a wider window" note
+
+### Small screens
+
+The layout is desktop-first for now. Below 900px the app is replaced by a short
+notice, so the split map and the hour strip never get squeezed into a phone
+width. When the mobile version is ready, the `@media (max-width: 900px)` block
+in `css/responsive.css` is the first thing to replace.
 
 ## Run locally
 
 ```bash
+node build.mjs
 python -m http.server 8000
 ```
 
 Then open http://localhost:8000.
+
+`index.html` is generated from `src/layout.html` and `src/sections/*.html`. Edit the source files, run `node build.mjs`, then reload. Node 18+ is enough; there are no dependencies.
 
 ## Deploy
 
@@ -27,19 +40,51 @@ Push to `main` and enable GitHub Pages:
 
 The site is published at `https://<username>.github.io/weather/`.
 
-## How it works
+## Structure
 
-| File | Purpose |
+| Path | Purpose |
 |---|---|
-| `index.html` | Page shell and the four UI states (empty, loading, error, weather) |
-| `css/style.css` | Design tokens, day/night skies, layout, components |
-| `js/weather.js` | Small wrapper around the Open-Meteo geocoding and forecast APIs |
-| `js/app.js` | Search, geolocation, theme, storage, and rendering |
+| `src/layout.html` | Page shell, stylesheet/script order, include directives |
+| `src/sections/header.html` | Brand and the automatic-theme indicator |
+| `src/sections/search.html` | City search and "use my location" |
+| `src/sections/state-*.html` | Empty, loading, and error states |
+| `src/sections/weather.html` | Weather wrapper |
+| `src/sections/current.html` | Current conditions and facts |
+| `src/sections/hourly.html` | Next-hours strip |
+| `src/sections/daily.html` | Next-days list |
+| `src/sections/map.html` | Map panel and radar controls |
+| `src/sections/footer.html` | Credits and unit toggle |
+| `src/sections/mobile-note.html` | Small-screen "open a wider window" notice |
+| `build.mjs` | Zero-dependency include expander |
+| `index.html` | Generated, committed page served by GitHub Pages |
+| `css/tokens.css` | Day/night design tokens |
+| `css/base.css` | Reset, body, focus, utilities |
+| `css/sky.css` | CSS daylight sky and starfield |
+| `css/layout.css` | Header, split shell, sticky map column |
+| `css/components.css` | Cards, buttons, chips, states, footer |
+| `css/current.css`, `hourly.css`, `daily.css` | Section styles |
+| `css/map.css` | Map panel, Leaflet theme, radar marker |
+| `css/responsive.css` | Desktop-only small-screen notice and reduced motion |
+| `js/app.js` | Bootstraps and wires the modules together |
+| `js/weather.js` | Open-Meteo geocoding and forecast wrapper |
+| `js/storage.js` | Last city and unit preference |
+| `js/theme.js` | Automatic day/night theme and minute re-check |
+| `js/format.js` | Time, place, and unit formatting |
+| `js/icons.js` | Weather-code labels and SVG icons |
+| `js/sky.js` | Generated starfield |
+| `js/search.js` | Search form, chips, geolocation |
+| `js/current.js`, `hourly.js`, `daily.js` | Section renderers |
+| `js/map.js` | Leaflet, Esri gray tiles, RainViewer radar, click-to-forecast |
+| `js/vendor/leaflet.*` | Vendored Leaflet 1.9.4 (BSD-2-Clause) |
 
-Weather data comes from [Open-Meteo](https://open-meteo.com/) — free, keyless, and CORS-enabled. City search uses their geocoding endpoint; the forecast uses their forecast endpoint with `timezone=auto`, so every time shown is local to the selected city.
+## Data and theme
 
-The day/night default uses Open-Meteo's `is_day` flag for the current hour. A manual toggle overrides it and is saved in `localStorage`.
+Weather and city search come from [Open-Meteo](https://open-meteo.com/) — free, keyless, and CORS-enabled. The forecast uses `timezone=auto`, so every time shown is local to the selected city.
 
-## Themes
+The theme is automatic. `js/theme.js` stores the selected city's `is_day` flag plus its local sunrise and sunset, then re-checks every minute. Day shows the blue sky and light map tiles; night shows the starfield and dark map tiles. There is no manual toggle and no saved theme override.
 
-The two skies are recreated with CSS gradients (blue day sky with sun and clouds, deep starfield at night) so there are no image downloads. To use photos instead, replace the two `.sky__layer` backgrounds in `css/style.css` — the comment at the top shows the exact lines.
+The map uses Leaflet with keyless Esri Light Gray and Dark Gray tiles — light for day, dark for night — and RainViewer's public radar frames from the last two hours. RainViewer's public tiles stop at zoom 7, so Leaflet scales them up at closer zooms. Only the latest radar frame loads until you press play; pause clears the interval so a paused map is idle. Attribution is shown in the map corner.
+
+## Skies
+
+The two skies are recreated with CSS gradients (blue day sky with sun and clouds, deep starfield at night) so there are no image downloads. To use photos instead, replace the two `.sky__layer` backgrounds in `css/sky.css` — the comment at the top shows the exact lines.

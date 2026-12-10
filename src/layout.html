@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en" data-theme="day">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Oops! Weather — a simple forecast</title>
+  <meta name="description" content="A simple, fast weather forecast with rain radar. Search a city or use your location to see current conditions, the next hours, the days ahead, and an animated radar map.">
+  <meta name="theme-color" content="#bfe4ff">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://api.open-meteo.com">
+  <link rel="preconnect" href="https://geocoding-api.open-meteo.com">
+  <link rel="preconnect" href="https://api.rainviewer.com">
+  <link rel="preconnect" href="https://tilecache.rainviewer.com">
+  <link rel="preconnect" href="https://server.arcgisonline.com">
+  <link rel="stylesheet" href="js/vendor/leaflet.css">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/sky.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/current.css">
+  <link rel="stylesheet" href="css/hourly.css">
+  <link rel="stylesheet" href="css/daily.css">
+  <link rel="stylesheet" href="css/map.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <script>
+    /* Pick a sensible theme before first paint. The forecast replaces this
+       with the selected city's real day/night state once it arrives. */
+    (function () {
+      try {
+        var h = new Date().getHours();
+        document.documentElement.setAttribute("data-theme", h >= 6 && h < 18 ? "day" : "night");
+      } catch (e) { /* keep the day default */ }
+    })();
+  </script>
+</head>
+<body>
+  <!-- include: sections/sky.html -->
+
+  <div class="app">
+    <!-- include: sections/header.html -->
+
+    <div class="shell">
+      <div class="weather-column">
+        <!-- include: sections/search.html -->
+
+        <section class="panel" id="panel" aria-label="Weather">
+          <!-- include: sections/state-empty.html -->
+          <!-- include: sections/state-loading.html -->
+          <!-- include: sections/state-error.html -->
+          <!-- include: sections/weather.html -->
+        </section>
+
+        <!-- include: sections/footer.html -->
+      </div>
+
+      <!-- include: sections/map.html -->
+    </div>
+  </div>
+
+  <!-- include: sections/mobile-note.html -->
+
+  <noscript>
+    <p class="noscript">Oops! This weather page needs JavaScript to load the forecast.</p>
+  </noscript>
+
+  <script src="js/vendor/leaflet.js"></script>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

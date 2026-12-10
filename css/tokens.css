@@ -1,0 +1,69 @@
+/* Design tokens — light for daylight, dark for night. */
+:root {
+  color-scheme: light;
+
+  --font: "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+  --mono: ui-monospace, "SF Mono", "Cascadia Mono", Consolas, monospace;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --max: 1240px;
+
+  --page-bg: #bfe4ff;
+  --app-text: #0a2233;
+  --muted: #46627a;
+  --card: rgba(255, 255, 255, 0.52);
+  --card-strong: rgba(255, 255, 255, 0.82);
+  --card-border: rgba(255, 255, 255, 0.62);
+  --card-shadow: 0 26px 70px -30px rgba(9, 45, 74, 0.45);
+  --chip: rgba(255, 255, 255, 0.38);
+  --line: rgba(10, 34, 51, 0.12);
+  --input-bg: rgba(255, 255, 255, 0.55);
+  --btn-bg: #0a2233;
+  --btn-text: #ffffff;
+  --accent: #1b74c9;
+  --accent-soft: rgba(27, 116, 201, 0.14);
+  --focus: #1b74c9;
+  --focus-ring: rgba(27, 116, 201, 0.25);
+
+  --sun: #f7b733;
+  --moon: #8199c9;
+  --cloud: #d9e4f2;
+  --rain: #2c8bd6;
+
+  --map-bg: #dfe9f3;
+  --map-head: rgba(255, 255, 255, 0.62);
+  --marker-ring: rgba(27, 116, 201, 0.28);
+
+  --radius-xl: 28px;
+  --radius-lg: 24px;
+  --radius-md: 16px;
+}
+
+[data-theme="night"] {
+  color-scheme: dark;
+
+  --page-bg: #03060d;
+  --app-text: #eef3ff;
+  --muted: #a3b1d1;
+  --card: rgba(8, 13, 30, 0.55);
+  --card-strong: rgba(14, 21, 44, 0.86);
+  --card-border: rgba(255, 255, 255, 0.09);
+  --card-shadow: 0 30px 80px -24px rgba(0, 0, 0, 0.75);
+  --chip: rgba(255, 255, 255, 0.055);
+  --line: rgba(255, 255, 255, 0.11);
+  --input-bg: rgba(255, 255, 255, 0.06);
+  --btn-bg: #eaf1ff;
+  --btn-text: #081020;
+  --accent: #9db8ff;
+  --accent-soft: rgba(157, 184, 255, 0.15);
+  --focus: #9db8ff;
+  --focus-ring: rgba(157, 184, 255, 0.28);
+
+  --sun: #ffd479;
+  --moon: #e9efff;
+  --cloud: #cfd8ea;
+  --rain: #7fb3ff;
+
+  --map-bg: #0a1020;
+  --map-head: rgba(10, 16, 34, 0.88);
+  --marker-ring: rgba(157, 184, 255, 0.24);
+}

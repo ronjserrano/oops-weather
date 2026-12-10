@@ -1,0 +1,21 @@
+<div class="state state--empty" id="state-empty">
+  <div class="empty-art" aria-hidden="true">
+    <svg class="art-day" viewBox="0 0 64 64" width="64" height="64">
+      <circle cx="25" cy="24" r="12" fill="var(--sun)"></circle>
+      <circle cx="25" cy="24" r="18" fill="var(--sun)" opacity=".18"></circle>
+      <path d="M27 50h22a8.5 8.5 0 0 0 .6-17 13.5 13.5 0 0 0-25.5-2.7A9.6 9.6 0 0 0 27 50Z" fill="var(--cloud)"></path>
+    </svg>
+    <svg class="art-night" viewBox="0 0 64 64" width="64" height="64">
+      <path d="M39 9a21 21 0 1 0 12.5 31A22.5 22.5 0 0 1 39 9Z" fill="var(--moon)"></path>
+      <path d="M27 50h22a8.5 8.5 0 0 0 .6-17 13.5 13.5 0 0 0-25.5-2.7A9.6 9.6 0 0 0 27 50Z" fill="var(--cloud)"></path>
+    </svg>
+  </div>
+  <h1>Weather, simply.</h1>
+  <p>Search a city or use your location. The theme follows that city's daylight, and the map follows along.</p>
+  <div class="chips" id="chips" aria-label="Suggested cities">
+    <button class="chip" type="button" data-city="Quezon City">Quezon City</button>
+    <button class="chip" type="button" data-city="Tokyo">Tokyo</button>
+    <button class="chip" type="button" data-city="London">London</button>
+    <button class="chip" type="button" data-city="New York">New York</button>
+  </div>
+</div>

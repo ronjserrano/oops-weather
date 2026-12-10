@@ -1,0 +1,43 @@
+.day-row {
+  display: grid;
+  grid-template-columns: 86px 32px minmax(0, 1fr) 44px 72px;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 0;
+  border-top: 1px solid var(--line);
+}
+
+.day-row:first-child { border-top: 0; }
+
+.day-name {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.day-icon svg { display: block; width: 30px; height: 30px; }
+
+.day-cond {
+  font-size: 13px;
+  color: var(--muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.day-rain {
+  font-family: var(--mono);
+  font-size: 10.5px;
+  color: var(--muted);
+  text-align: right;
+}
+
+.day-temps {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+
+.day-temps b { font-weight: 650; }
+.day-temps span { color: var(--muted); }

@@ -1,0 +1,72 @@
+/* Desktop-first for now. Below 900px the app is replaced by a short notice
+   instead of squeezing the two-column layout onto a phone. */
+
+.mobile-note {
+  display: none;
+  min-height: 100vh;
+  width: min(100% - 32px, 440px);
+  margin: 0 auto;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.mobile-note__card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 32px 26px;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--card-border);
+  background: var(--card);
+  box-shadow: var(--card-shadow);
+  backdrop-filter: blur(18px) saturate(1.2);
+  -webkit-backdrop-filter: blur(18px) saturate(1.2);
+}
+
+.mobile-note__mark { margin-bottom: 2px; }
+
+.mobile-note__brand {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+}
+
+.mobile-note__brand em {
+  font-style: normal;
+  color: var(--accent);
+}
+
+.mobile-note h1 {
+  margin: 10px 0 0;
+  font-size: 1.45rem;
+  font-weight: 650;
+  letter-spacing: -0.03em;
+  line-height: 1.2;
+}
+
+.mobile-note__text {
+  margin: 2px 0 0;
+  max-width: 34ch;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+@media (max-width: 900px) {
+  .app { display: none; }
+  .mobile-note { display: flex; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .map-pin::after { display: none; }
+}

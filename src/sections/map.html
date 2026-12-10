@@ -1,0 +1,29 @@
+<aside class="map-column" aria-label="Weather map">
+  <div class="map-panel">
+    <div class="map-head">
+      <div class="map-head__top">
+        <div class="map-head__text">
+          <p class="map-title">Radar &amp; map</p>
+          <p class="map-place" id="map-place">Search a city to begin</p>
+        </div>
+        <button class="btn btn--ghost btn--small" id="radar-toggle" type="button" aria-pressed="false" disabled>
+          <svg class="icon-play" viewBox="0 0 24 24" width="15" height="15" aria-hidden="true">
+            <path d="M8 5.2v13.6L19 12 8 5.2Z" fill="currentColor"></path>
+          </svg>
+          <svg class="icon-pause" viewBox="0 0 24 24" width="15" height="15" aria-hidden="true">
+            <path d="M6.5 5h4v14h-4zM13.5 5h4v14h-4z" fill="currentColor"></path>
+          </svg>
+          <span id="radar-toggle-label">Play radar</span>
+        </button>
+      </div>
+      <p class="map-meta">
+        <span id="radar-meta">Loading radar…</span>
+        <span class="map-hint">Tap the map for that point's forecast.</span>
+      </p>
+    </div>
+
+    <div class="map-wrap">
+      <div class="map" id="map" role="application" aria-label="Weather map with rain radar"></div>
+    </div>
+  </div>
+</aside>
