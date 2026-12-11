@@ -139,12 +139,6 @@ function setBase(theme) {
   baseLayers = [base, labels];
 }
 
-export function refreshMap() {
-  if (!map) return;
-  cancelAnimationFrame(resizeFrame);
-  resizeFrame = requestAnimationFrame(function () { map.invalidateSize(); });
-}
-
 export function updateMapPlace(place, options = {}) {
   if (!place) {
     if (el.mapPlace) el.mapPlace.textContent = "Search a city to begin";

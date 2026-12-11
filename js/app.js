@@ -4,7 +4,7 @@ import * as storage from "./storage.js";
 import { getForecast } from "./weather.js";
 import { initSearch } from "./search.js";
 import { initTheme, applyForecastTheme } from "./theme.js";
-import { initMap, refreshMap, updateMapPlace } from "./map.js";
+import { initMap, updateMapPlace } from "./map.js";
 import { initIntro } from "./intro.js";
 import { makeStars } from "./sky.js";
 import { renderCurrent } from "./current.js";
@@ -109,7 +109,8 @@ function handleIntroContinue(place) {
     return;
   }
   if (place) load(place, PREFETCH_OPTIONS);
-  refreshMap();
+  /* The app was hidden behind the intro, so let Leaflet re-measure. */
+  window.dispatchEvent(new Event("resize"));
 }
 
 function init() {
