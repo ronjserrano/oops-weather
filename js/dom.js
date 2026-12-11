@@ -30,6 +30,7 @@ export const el = {
   daily: document.getElementById("daily"),
   chips: document.getElementById("chips"),
   unitToggle: document.getElementById("unit-toggle"),
+  aboutLink: document.getElementById("about-link"),
 
   intro: document.getElementById("intro"),
   introStatus: document.getElementById("intro-status"),

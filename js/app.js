@@ -4,7 +4,7 @@ import * as storage from "./storage.js";
 import { getForecast } from "./weather.js";
 import { initSearch } from "./search.js";
 import { initTheme, applyForecastTheme } from "./theme.js";
-import { initMap, updateMapPlace } from "./map.js";
+import { initMap, refreshMap, updateMapPlace } from "./map.js";
 import { initIntro } from "./intro.js";
 import { makeStars } from "./sky.js";
 import { renderCurrent } from "./current.js";
@@ -103,6 +103,15 @@ function startApp(placeOverride) {
   }
 }
 
+function handleIntroContinue(place) {
+  if (!appStarted) {
+    startApp(place);
+    return;
+  }
+  if (place) load(place, PREFETCH_OPTIONS);
+  refreshMap();
+}
+
 function init() {
   storage.cleanupLegacy();
   makeStars(el.stars);
@@ -134,11 +143,9 @@ function init() {
 
   renderUnitToggle();
 
-  if (document.documentElement.getAttribute("data-intro") === "plain") {
-    initIntro({ unit: state.unit, onContinue: startApp });
-  } else {
-    startApp();
-  }
+  const introOpen = document.documentElement.getAttribute("data-intro") === "plain";
+  initIntro({ unit: state.unit, onContinue: handleIntroContinue });
+  if (!introOpen) startApp();
 }
 
 init();

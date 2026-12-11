@@ -96,7 +96,7 @@ On a first visit (desktop only), `js/intro.js` shows a plain "paper" intro with 
 
 **Use my location** is optional. Pressing it asks the browser for permission, loads that point's forecast, and matches the intro background to that location's real day/night state using the same `is_day` + sunrise/sunset logic as the app. If permission is denied or the forecast fails, the intro stays plain and **Continue** still works. Location is only saved as the current city after Continue.
 
-The intro is skipped on phones (they get the desktop-only notice) and after the first Continue via the `weather.introSeen` localStorage key. There is no account, no backend, and no analytics.
+The intro is skipped on phones (they get the desktop-only notice) and after the first Continue via the `weather.introSeen` localStorage key. Returning visitors can reopen it from the footer’s **About this site** button. There is no account, no backend, and no analytics.
 
 ## Skies
 

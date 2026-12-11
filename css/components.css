@@ -207,6 +207,12 @@
 
 .foot p { margin: 0; }
 
+.foot__actions {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
 .foot a {
   text-decoration: underline;
   text-underline-offset: 2px;

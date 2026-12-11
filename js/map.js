@@ -139,6 +139,12 @@ function setBase(theme) {
   baseLayers = [base, labels];
 }
 
+export function refreshMap() {
+  if (!map) return;
+  cancelAnimationFrame(resizeFrame);
+  resizeFrame = requestAnimationFrame(function () { map.invalidateSize(); });
+}
+
 export function updateMapPlace(place, options = {}) {
   if (!place) {
     if (el.mapPlace) el.mapPlace.textContent = "Search a city to begin";
@@ -176,7 +182,10 @@ export function updateMapPlace(place, options = {}) {
   if (options.fly === false) {
     map.panTo(latlng, { animate: true, duration: 0.45 });
   } else {
-    map.flyTo(latlng, options.zoom || Math.max(map.getZoom(), 7), {
+    /* A map first shown while hidden has no size; invalidating first keeps
+       Leaflet from projecting the fly-to target to NaN. */
+    if (map.getSize().x === 0) map.invalidateSize();
+    map.flyTo(latlng, options.zoom || Math.max(map.getZoom() || 0, 7), {
       duration: 1,
       easeLinearity: 0.25
     });
