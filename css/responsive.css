@@ -58,6 +58,13 @@
 @media (max-width: 900px) {
   .app { display: none; }
   .mobile-note { display: flex; }
+
+  /* The intro is a desktop gate; phones keep the desktop-only card. */
+  .intro { display: none !important; }
+  html[data-intro="plain"] body,
+  html[data-intro="matched"] body { overflow: auto; }
+  html[data-intro="plain"] .mobile-note,
+  html[data-intro="matched"] .mobile-note { display: flex; }
 }
 
 @media (prefers-reduced-motion: reduce) {

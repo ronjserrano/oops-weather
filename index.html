@@ -22,14 +22,25 @@
   <link rel="stylesheet" href="css/hourly.css">
   <link rel="stylesheet" href="css/daily.css">
   <link rel="stylesheet" href="css/map.css">
+  <link rel="stylesheet" href="css/intro.css">
   <link rel="stylesheet" href="css/responsive.css">
   <script>
-    /* Pick a sensible theme before first paint. The forecast replaces this
-       with the selected city's real day/night state once it arrives. */
+    /* Decide before first paint whether the intro gate is open. The intro is
+       skipped on phones (the desktop-only notice takes over) and after the
+       visitor has continued once. */
     (function () {
+      var root = document.documentElement;
+      var seen = false;
+      var small = false;
+      try { seen = localStorage.getItem("weather.introSeen") === "1"; } catch (e) { /* ignore */ }
+      try { small = window.matchMedia("(max-width: 900px)").matches; } catch (e) { /* ignore */ }
+      root.setAttribute("data-intro", !seen && !small ? "plain" : "done");
+
+      /* Pick a sensible theme before first paint. The forecast replaces this
+         with the selected city's real day/night state once it arrives. */
       try {
         var h = new Date().getHours();
-        document.documentElement.setAttribute("data-theme", h >= 6 && h < 18 ? "day" : "night");
+        root.setAttribute("data-theme", h >= 6 && h < 18 ? "day" : "night");
       } catch (e) { /* keep the day default */ }
     })();
   </script>
@@ -47,6 +58,88 @@
     <div class="stars" id="stars"></div>
   </div>
 </div>
+
+  <section class="intro" id="intro" aria-labelledby="intro-title" tabindex="-1">
+  <div class="intro__inner">
+    <header class="intro__brand">
+      <svg class="intro__mark" viewBox="0 0 32 32" width="40" height="40" aria-hidden="true">
+        <circle cx="12" cy="12" r="5.5" fill="#e7a92b"></circle>
+        <g stroke="#e7a92b" stroke-width="1.8" stroke-linecap="round">
+          <line x1="12" y1="2.5" x2="12" y2="5"></line>
+          <line x1="12" y1="19" x2="12" y2="21.5"></line>
+          <line x1="2.5" y1="12" x2="5" y2="12"></line>
+          <line x1="19" y1="12" x2="21.5" y2="12"></line>
+        </g>
+        <path d="M14 25h11a4.4 4.4 0 0 0 .3-8.8 7 7 0 0 0-13.2-1.4A5 5 0 0 0 14 25Z" fill="#8aa0b6"></path>
+      </svg>
+      <p class="intro__brand-name">Oops! <em>Weather</em></p>
+    </header>
+
+    <p class="intro__kicker">Welcome</p>
+    <h1 class="intro__title" id="intro-title">A simple, fast forecast with rain radar.</h1>
+    <p class="intro__lead">
+      See current conditions, the next hours, the days ahead, and an animated
+      rain radar for any city. Search a city, click the map, or use your location.
+    </p>
+    <p class="intro__lead intro__lead--soft">
+      Location is optional. If you allow it, the sky here matches your local day
+      or night before you continue.
+    </p>
+
+    <p class="intro__note">
+      Forecasts are estimates and radar is approximate. This isn’t an official
+      weather service — in an emergency, follow your national weather service and
+      local authorities.
+    </p>
+
+    <div class="intro__actions">
+      <button class="btn btn--ghost" id="intro-locate" type="button">
+        <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true">
+          <path d="M12 21s7-6.1 7-11a7 7 0 1 0-14 0c0 4.9 7 11 7 11Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"></path>
+          <circle cx="12" cy="10" r="2.6" fill="none" stroke="currentColor" stroke-width="2"></circle>
+        </svg>
+        Use my location
+      </button>
+      <button class="btn btn--primary" id="intro-continue" type="button">Continue</button>
+    </div>
+
+    <p class="intro__status" id="intro-status" role="status" aria-live="polite">
+      Location is optional — you can continue and search any city.
+    </p>
+
+    <p class="intro__match" id="intro-match" hidden>
+      <span class="intro__match-dot" aria-hidden="true"></span>
+      <span id="intro-match-label">Sky matched to your location</span>
+    </p>
+
+    <details class="intro__about">
+      <summary>About, data &amp; privacy</summary>
+      <div class="intro__about-body">
+        <p>
+          <strong>Data.</strong> Forecast and city search come from Open-Meteo;
+          radar frames come from RainViewer; the map uses Leaflet with Esri and
+          OpenStreetMap tiles.
+        </p>
+        <p>
+          <strong>Disclaimer.</strong> Forecasts are estimates and radar is
+          approximate and delayed, so conditions can differ from what you see.
+          This is not an official weather service and shows no official warnings.
+          In an emergency, follow your national weather service and local
+          authorities.
+        </p>
+        <p>
+          <strong>Privacy.</strong> Your browser shares your location only when
+          you press “Use my location”. Your last city and °C/°F choice are stored
+          in this browser. There are no accounts, no server we run, and no trackers.
+        </p>
+        <p>
+          <strong>Desktop for now.</strong> The small-screen version isn’t ready
+          yet, so phones see a short notice instead of the forecast.
+        </p>
+      </div>
+    </details>
+  </div>
+</section>
 
 
   <div class="app">

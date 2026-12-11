@@ -31,6 +31,13 @@ export const el = {
   chips: document.getElementById("chips"),
   unitToggle: document.getElementById("unit-toggle"),
 
+  intro: document.getElementById("intro"),
+  introStatus: document.getElementById("intro-status"),
+  introLocate: document.getElementById("intro-locate"),
+  introContinue: document.getElementById("intro-continue"),
+  introMatch: document.getElementById("intro-match"),
+  introMatchLabel: document.getElementById("intro-match-label"),
+
   stars: document.getElementById("stars"),
   themeChip: document.getElementById("theme-chip"),
   themeLabel: document.getElementById("theme-label"),

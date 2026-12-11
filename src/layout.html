@@ -22,20 +22,32 @@
   <link rel="stylesheet" href="css/hourly.css">
   <link rel="stylesheet" href="css/daily.css">
   <link rel="stylesheet" href="css/map.css">
+  <link rel="stylesheet" href="css/intro.css">
   <link rel="stylesheet" href="css/responsive.css">
   <script>
-    /* Pick a sensible theme before first paint. The forecast replaces this
-       with the selected city's real day/night state once it arrives. */
+    /* Decide before first paint whether the intro gate is open. The intro is
+       skipped on phones (the desktop-only notice takes over) and after the
+       visitor has continued once. */
     (function () {
+      var root = document.documentElement;
+      var seen = false;
+      var small = false;
+      try { seen = localStorage.getItem("weather.introSeen") === "1"; } catch (e) { /* ignore */ }
+      try { small = window.matchMedia("(max-width: 900px)").matches; } catch (e) { /* ignore */ }
+      root.setAttribute("data-intro", !seen && !small ? "plain" : "done");
+
+      /* Pick a sensible theme before first paint. The forecast replaces this
+         with the selected city's real day/night state once it arrives. */
       try {
         var h = new Date().getHours();
-        document.documentElement.setAttribute("data-theme", h >= 6 && h < 18 ? "day" : "night");
+        root.setAttribute("data-theme", h >= 6 && h < 18 ? "day" : "night");
       } catch (e) { /* keep the day default */ }
     })();
   </script>
 </head>
 <body>
   <!-- include: sections/sky.html -->
+  <!-- include: sections/intro.html -->
 
   <div class="app">
     <!-- include: sections/header.html -->

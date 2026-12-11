@@ -5,6 +5,7 @@ import { getForecast } from "./weather.js";
 import { initSearch } from "./search.js";
 import { initTheme, applyForecastTheme } from "./theme.js";
 import { initMap, updateMapPlace } from "./map.js";
+import { initIntro } from "./intro.js";
 import { makeStars } from "./sky.js";
 import { renderCurrent } from "./current.js";
 import { renderHourly } from "./hourly.js";
@@ -77,10 +78,11 @@ async function load(place, options = {}) {
   }
 }
 
-function init() {
-  storage.cleanupLegacy();
-  makeStars(el.stars);
-  initTheme();
+let appStarted = false;
+
+function startApp(placeOverride) {
+  if (appStarted) return;
+  appStarted = true;
 
   initMap({
     onPick: function (coords) {
@@ -91,6 +93,20 @@ function init() {
       }, STAY_OPTIONS);
     }
   });
+
+  const place = placeOverride || state.place;
+  if (place) {
+    load(place, PREFETCH_OPTIONS);
+  } else {
+    updateMapPlace(null);
+    showState("empty");
+  }
+}
+
+function init() {
+  storage.cleanupLegacy();
+  makeStars(el.stars);
+  initTheme();
 
   initSearch({
     onPlace: function (place) {
@@ -118,11 +134,10 @@ function init() {
 
   renderUnitToggle();
 
-  if (state.place) {
-    load(state.place, PREFETCH_OPTIONS);
+  if (document.documentElement.getAttribute("data-intro") === "plain") {
+    initIntro({ unit: state.unit, onContinue: startApp });
   } else {
-    updateMapPlace(null);
-    showState("empty");
+    startApp();
   }
 }
 

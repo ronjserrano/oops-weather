@@ -2,6 +2,7 @@
 const KEY = {
   place: "weather.place",
   unit: "weather.unit",
+  introSeen: "weather.introSeen",
   legacyTheme: "weather.theme"
 };
 
@@ -35,6 +36,10 @@ export function readUnit() {
 
 export function saveUnit(unit) {
   write(KEY.unit, unit === "f" ? "f" : "c");
+}
+
+export function markIntroSeen() {
+  write(KEY.introSeen, "1");
 }
 
 /* The old build had a manual theme toggle. The theme is automatic now,
