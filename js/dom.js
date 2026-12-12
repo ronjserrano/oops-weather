@@ -42,6 +42,7 @@ export const el = {
   stars: document.getElementById("stars"),
   themeChip: document.getElementById("theme-chip"),
   themeLabel: document.getElementById("theme-label"),
+  themeSource: document.getElementById("theme-source"),
 
   mapPlace: document.getElementById("map-place"),
   radarToggle: document.getElementById("radar-toggle"),

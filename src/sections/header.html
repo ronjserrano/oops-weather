@@ -13,8 +13,19 @@
     <span class="brand__name">Oops! <em>Weather</em></span>
   </a>
 
-  <span class="theme-chip" id="theme-chip" title="The theme follows the selected city's day and night">
-    <span class="theme-chip__dot" aria-hidden="true"></span>
-    <span id="theme-label">Auto · Day</span>
-  </span>
+  <div class="topbar__tools">
+    <span class="theme-chip" id="theme-chip" title="The theme follows the selected city's day and night">
+      <span class="theme-chip__dot" aria-hidden="true"></span>
+      <span class="theme-chip__text">
+        <span id="theme-label">Auto · Day</span>
+        <span class="theme-chip__source" id="theme-source">Device time</span>
+      </span>
+    </span>
+
+    <div class="theme-switch" id="theme-switch" role="group" aria-label="Theme mode">
+      <button type="button" class="theme-switch__btn" data-theme-mode="auto" aria-pressed="true" title="Follow the selected city's sunrise and sunset">Auto</button>
+      <button type="button" class="theme-switch__btn" data-theme-mode="day" aria-pressed="false" title="Keep the light theme">Day</button>
+      <button type="button" class="theme-switch__btn" data-theme-mode="night" aria-pressed="false" title="Keep the dark theme">Night</button>
+    </div>
+  </div>
 </header>

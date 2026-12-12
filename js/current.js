@@ -9,6 +9,7 @@ export function renderCurrent(data, place, unit, index) {
   el.place.textContent = displayName(place);
   el.localTime.textContent = dateLabel(current.time) + " · " + timeLabel(current.time);
   el.dayPillLabel.textContent = current.is_day ? "Day" : "Night";
+  if (el.dayPill) el.dayPill.dataset.day = current.is_day ? "day" : "night";
 
   el.icon.innerHTML = iconFor(current.weather_code, Boolean(current.is_day));
   el.temp.textContent = Math.round(current.temperature_2m);

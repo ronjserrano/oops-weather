@@ -43,7 +43,7 @@
   box-shadow: 0 0 8px rgba(247, 183, 51, 0.7);
 }
 
-[data-theme="night"] .day-pill::before {
+.day-pill[data-day="night"]::before {
   background: var(--moon);
   box-shadow: 0 0 8px rgba(233, 239, 255, 0.6);
 }

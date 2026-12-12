@@ -3,6 +3,7 @@ const KEY = {
   place: "weather.place",
   unit: "weather.unit",
   introSeen: "weather.introSeen",
+  themeMode: "weather.themeMode",
   legacyTheme: "weather.theme"
 };
 
@@ -38,12 +39,22 @@ export function saveUnit(unit) {
   write(KEY.unit, unit === "f" ? "f" : "c");
 }
 
+/* "auto" follows the chosen city's daylight; "day" and "night" pin a theme. */
+export function readThemeMode() {
+  const mode = read(KEY.themeMode);
+  return mode === "day" || mode === "night" ? mode : "auto";
+}
+
+export function saveThemeMode(mode) {
+  write(KEY.themeMode, mode === "day" || mode === "night" ? mode : "auto");
+}
+
 export function markIntroSeen() {
   write(KEY.introSeen, "1");
 }
 
-/* The old build had a manual theme toggle. The theme is automatic now,
-   so remove the leftover preference on first load. */
+/* The old build stored its theme under weather.theme. Remove that leftover;
+   the current Auto/Day/Night choice lives in weather.themeMode. */
 export function cleanupLegacy() {
   try { localStorage.removeItem(KEY.legacyTheme); } catch (e) { /* ignore */ }
 }

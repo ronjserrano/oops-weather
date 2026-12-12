@@ -36,11 +36,17 @@
       try { small = window.matchMedia("(max-width: 900px)").matches; } catch (e) { /* ignore */ }
       root.setAttribute("data-intro", !seen && !small ? "plain" : "done");
 
-      /* Pick a sensible theme before first paint. The forecast replaces this
-         with the selected city's real day/night state once it arrives. */
+      /* Pick a sensible theme before first paint. A pinned Day/Night choice
+         wins; otherwise use the device clock until the forecast replaces it
+         with the selected city's real day/night state. */
       try {
-        var h = new Date().getHours();
-        root.setAttribute("data-theme", h >= 6 && h < 18 ? "day" : "night");
+        var pinned = localStorage.getItem("weather.themeMode");
+        if (pinned === "day" || pinned === "night") {
+          root.setAttribute("data-theme", pinned);
+        } else {
+          var h = new Date().getHours();
+          root.setAttribute("data-theme", h >= 6 && h < 18 ? "day" : "night");
+        }
       } catch (e) { /* keep the day default */ }
     })();
   </script>
@@ -158,10 +164,21 @@
     <span class="brand__name">Oops! <em>Weather</em></span>
   </a>
 
-  <span class="theme-chip" id="theme-chip" title="The theme follows the selected city's day and night">
-    <span class="theme-chip__dot" aria-hidden="true"></span>
-    <span id="theme-label">Auto · Day</span>
-  </span>
+  <div class="topbar__tools">
+    <span class="theme-chip" id="theme-chip" title="The theme follows the selected city's day and night">
+      <span class="theme-chip__dot" aria-hidden="true"></span>
+      <span class="theme-chip__text">
+        <span id="theme-label">Auto · Day</span>
+        <span class="theme-chip__source" id="theme-source">Device time</span>
+      </span>
+    </span>
+
+    <div class="theme-switch" id="theme-switch" role="group" aria-label="Theme mode">
+      <button type="button" class="theme-switch__btn" data-theme-mode="auto" aria-pressed="true" title="Follow the selected city's sunrise and sunset">Auto</button>
+      <button type="button" class="theme-switch__btn" data-theme-mode="day" aria-pressed="false" title="Keep the light theme">Day</button>
+      <button type="button" class="theme-switch__btn" data-theme-mode="night" aria-pressed="false" title="Keep the dark theme">Night</button>
+    </div>
+  </div>
 </header>
 
 

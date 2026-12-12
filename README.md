@@ -9,6 +9,7 @@ A simple, fast weather forecast with a rain-radar map. No framework, no API key,
 - Animated **RainViewer** radar with play/pause (pause stops the loop and tile requests)
 - Click anywhere on the map to load that point's forecast
 - Automatic day/night theme: the whole page and the map tiles follow the selected city's daylight
+- A header theme control: **Auto**, **Day**, or **Night**, with a label showing whether Auto is following city solar time or the device clock
 - The intro starts plain, then matches your local day/night sky only if you choose to share location
 - Remembers your last city and °C/°F preference in the browser
 - Desktop-first for now: phones get a short "open a wider window" note
@@ -47,7 +48,7 @@ The site is published at `https://<username>.github.io/oops-weather/`.
 | Path | Purpose |
 |---|---|
 | `src/layout.html` | Page shell, stylesheet/script order, include directives |
-| `src/sections/header.html` | Brand and the automatic-theme indicator |
+| `src/sections/header.html` | Brand, theme indicator, and Auto/Day/Night control |
 | `src/sections/search.html` | City search and "use my location" |
 | `src/sections/state-*.html` | Empty, loading, and error states |
 | `src/sections/weather.html` | Weather wrapper |
@@ -71,8 +72,8 @@ The site is published at `https://<username>.github.io/oops-weather/`.
 | `css/responsive.css` | Desktop-only small-screen notice and reduced motion |
 | `js/app.js` | Bootstraps and wires the modules together |
 | `js/weather.js` | Open-Meteo geocoding and forecast wrapper |
-| `js/storage.js` | Last city, unit, and intro-seen preference |
-| `js/theme.js` | Automatic day/night theme and minute re-check |
+| `js/storage.js` | Last city, unit, theme mode, and intro-seen preference |
+| `js/theme.js` | Day/night theme, Auto/Day/Night mode, and minute re-check |
 | `js/format.js` | Time, place, and unit formatting |
 | `js/icons.js` | Weather-code labels and SVG icons |
 | `js/sky.js` | Generated starfield |
@@ -86,7 +87,9 @@ The site is published at `https://<username>.github.io/oops-weather/`.
 
 Weather and city search come from [Open-Meteo](https://open-meteo.com/) — free, keyless, and CORS-enabled. The forecast uses `timezone=auto`, so every time shown is local to the selected city.
 
-The theme is automatic. `js/theme.js` stores the selected city's `is_day` flag plus its local sunrise and sunset, then re-checks every minute. Day shows the blue sky and light map tiles; night shows the starfield and dark map tiles. There is no manual toggle and no saved theme override.
+The theme follows the selected city by default. `js/theme.js` stores the city's `is_day` flag plus its local sunrise and sunset, then re-checks every minute. Day shows the blue sky and light map tiles; night shows the starfield and dark map tiles.
+
+The header control offers **Auto**, **Day**, and **Night**. The chip beside it states what is driving the theme: **City solar time** when Auto has a forecast, **Device time** before a city loads, or **Manual override** for a pinned choice. A pinned mode is saved in `localStorage` as `weather.themeMode` and survives reloads until Auto is selected again.
 
 The map uses Leaflet with keyless Esri Light Gray and Dark Gray tiles — light for day, dark for night — and RainViewer's public radar frames from the last two hours. RainViewer's public tiles stop at zoom 7, so Leaflet scales them up at closer zooms. Only the latest radar frame loads until you press play; pause clears the interval so a paused map is idle. Attribution is shown in the map corner.
 

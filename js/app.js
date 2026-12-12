@@ -68,7 +68,7 @@ async function load(place, options = {}) {
     renderUnitToggle();
 
     showState("weather");
-    setHint("Times are local to the city shown. The theme follows its daylight.");
+    setHint("Times are local to the city shown. Auto follows its daylight; Day or Night pins the theme.");
     document.title = displayName(place) + " — Oops! Weather";
   } catch (error) {
     if (id !== state.requestId) return;
@@ -137,9 +137,11 @@ function init() {
     if (state.place) load(state.place, STAY_OPTIONS);
   });
 
-  document.addEventListener("themechange", function (event) {
-    if (!el.dayPillLabel) return;
-    el.dayPillLabel.textContent = event.detail.theme === "night" ? "Night" : "Day";
+  document.addEventListener("daylightchange", function (event) {
+    if (!el.dayPill || !el.dayPillLabel) return;
+    if (typeof event.detail.isDay !== "boolean") return;
+    el.dayPill.dataset.day = event.detail.isDay ? "day" : "night";
+    el.dayPillLabel.textContent = event.detail.isDay ? "Day" : "Night";
   });
 
   renderUnitToggle();
